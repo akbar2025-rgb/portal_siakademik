@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Akademik Pesantren</title>
+    <link rel="stylesheet" href="/static/css/style.css?v=2">
+</head>
+<body>
+<div class="app-layout">
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <img src="/static/image/logo.png" alt="Logo" class="sidebar-brand-logo">
+            <div><h2>Portal Akademik</h2><small>Pondok Pesantren</small></div>
+        </div>
+        <nav class="sidebar-nav">
+            <div class="nav-section">
+                <div class="nav-section-title">Utama</div>
+                <div class="nav-item active" data-page="dashboard" data-role="all"><span class="nav-icon">📊</span>Dashboard</div>
+            </div>
+            <div class="nav-section">
+                <div class="nav-section-title">Manajemen Data</div>
+                <div class="nav-item" data-page="santri" data-role="admin"><span class="nav-icon">👨‍🎓</span>Data Santri</div>
+                <div class="nav-item" data-page="guru" data-role="admin"><span class="nav-icon">👨‍🏫</span>Data Guru</div>
+                <div class="nav-item" data-page="kelas" data-role="admin"><span class="nav-icon">🏫</span>Kelas & Ruangan</div>
+                <div class="nav-item" data-page="matakuliah" data-role="admin"><span class="nav-icon">📚</span>Mata Pelajaran</div>
+            </div>
+            <div class="nav-section">
+                <div class="nav-section-title">Akademik</div>
+                <div class="nav-item" data-page="absensi" data-role="admin,guru"><span class="nav-icon">📋</span>Absensi</div>
+                <div class="nav-item" data-page="nilai" data-role="admin,guru"><span class="nav-icon">📝</span>Nilai</div>
+            </div>
+            <div class="nav-section">
+                <div class="nav-section-title">Evaluasi & Laporan</div>
+                <div class="nav-item" data-page="evaluasi" data-role="admin"><span class="nav-icon">⭐</span>Evaluasi Guru</div>
+                <div class="nav-item" data-page="raport" data-role="admin,wali"><span class="nav-icon">📄</span>Raport Digital</div>
+            </div>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="user-avatar" id="user-display-avatar">A</div>
+                <div class="user-details">
+                    <div class="user-name" id="user-display-name">User</div>
+                    <div class="user-role" id="user-display-role">role</div>
+                </div>
+            </div>
+            <button class="btn-logout" id="btn-logout">🚪 Keluar</button>
+            <button class="theme-toggle" id="btn-theme-toggle"><span class="toggle-icon">🌙</span> <span id="theme-label">Mode Gelap</span></button>
+        </div>
+    </aside>
+    <main class="main-content" id="page-content">
+        <div class="loading"><div class="spinner"></div></div>
+    </main>
+</div>
+<div id="toast-container" class="toast-container"></div>
+<script src="/static/js/app.js"></script>
+<script src="/static/js/pages/dashboard.js"></script>
+<script src="/static/js/pages/santri.js"></script>
+<script src="/static/js/pages/guru.js"></script>
+<script src="/static/js/pages/kelas.js"></script>
+<script src="/static/js/pages/matakuliah.js"></script>
+<script src="/static/js/pages/absensi.js"></script>
+<script src="/static/js/pages/krs.js"></script>
+<script src="/static/js/pages/nilai.js"></script>
+<script src="/static/js/pages/evaluasi.js"></script>
+<script src="/static/js/pages/raport.js"></script>
+<script>
+if (!localStorage.getItem('token')) window.location.href = '/login';
+else initApp();
+</script>
+</body>
+</html>

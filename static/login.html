@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Portal Akademik Pesantren</title>
+    <link rel="stylesheet" href="/static/css/style.css?v=2">
+</head>
+<body>
+<div class="login-page">
+    <div class="login-container">
+        <div class="login-header">
+            <img src="/static/image/logo.png" alt="Logo Pesantren" class="login-logo">
+            <h1>Portal Akademik Pesantren</h1>
+            <p>Sistem Informasi Akademik Pondok Pesantren</p>
+        </div>
+        <div class="login-card">
+            <form id="login-form">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input class="form-control" type="text" id="username" placeholder="Masukkan username" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input class="form-control" type="password" id="password" placeholder="Masukkan password" required>
+                </div>
+                <button class="btn btn-primary btn-lg btn-block" type="submit" id="btn-login">Masuk</button>
+            </form>
+            <p style="text-align:center;margin-top:20px;color:var(--text-muted);font-size:12px">Demo: admin/admin123 • guru1/guru123 • wali1/wali123</p>
+        </div>
+    </div>
+</div>
+<button class="theme-toggle" id="btn-theme-toggle" style="position:fixed;top:20px;right:20px;width:auto;padding:10px 16px;z-index:999;background:rgba(47,50,137,.25);border:1px solid rgba(47,50,137,.4);backdrop-filter:blur(10px)"><span class="toggle-icon">☀️</span> <span id="theme-label">Mode Terang</span></button>
+<div id="toast-container" class="toast-container"></div>
+<script>
+document.getElementById('login-form').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const btn = document.getElementById('btn-login');
+    btn.textContent = 'Memproses...'; btn.disabled = true;
+    try {
+        const res = await fetch('/api/v1/auth/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username: document.getElementById('username').value, password: document.getElementById('password').value })
+        });
+        const data = await res.json();
+        if (data.success) {
+            localStorage.setItem('token', data.data.token);
+            localStorage.setItem('user', JSON.stringify(data.data));
+            window.location.href = '/index';
+        } else {
+            showToast(data.message, 'error');
+        }
+    } catch(err) { showToast('Gagal terhubung ke server', 'error'); }
+    btn.textContent = 'Masuk'; btn.disabled = false;
+});
+function showToast(msg, type) {
+    const c = document.getElementById('toast-container');
+    const t = document.createElement('div');
+    t.className = 'toast toast-' + type;
+    t.textContent = msg;
+    c.appendChild(t);
+    setTimeout(() => t.remove(), 3000);
+}
+if (localStorage.getItem('token')) window.location.href = '/index';
+
+// Theme
+(function(){
+    const theme = localStorage.getItem('theme') || 'dark';
+    document.documentElement.setAttribute('data-theme', theme);
+    const btn = document.getElementById('btn-theme-toggle');
+    const icon = document.querySelector('#btn-theme-toggle .toggle-icon');
+    const label = document.getElementById('theme-label');
+    function updateBtn(t) {
+        if (icon) icon.textContent = t === 'dark' ? '☀️' : '🌙';
+        if (label) label.textContent = t === 'dark' ? 'Mode Terang' : 'Mode Gelap';
+        if (btn) btn.style.background = t === 'dark' ? 'rgba(47,50,137,.3)' : 'rgba(47,50,137,.1)';
+        if (btn) btn.style.color = t === 'dark' ? '#e4e6f0' : '#2F3289';
+    }
+    updateBtn(theme);
+    if (btn) btn.addEventListener('click', () => {
+        const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+        const next = cur === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('theme', next);
+        updateBtn(next);
+    });
+})();
+</script>
+</body>
+</html>
