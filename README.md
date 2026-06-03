@@ -1,4 +1,4 @@
-# Portal Sistem Informasi Akademik (PORTAL-SIA) - Pesantren Ar-Raudhatul Hasanah
+# Portal Sistem Informasi Akademik (PORTALSIA) - Pesantren Ar-Raudhatul Hasanah
 
 Portal SIAKADEMIK adalah platform sistem informasi akademik berbasis web yang dirancang khusus untuk mengelola seluruh kegiatan administrasi, data santri, tenaga pengajar (ustadz/ustadzah), serta proses penilaian secara terintegrasi di Pesantren Ar-Raudhatul Hasanah. 
 
