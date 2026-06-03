@@ -1,8 +1,8 @@
-readme_content = """# Portal Sistem Informasi Akademik (SIAKADEMIK) - Pesantren Ar-Raudhatul Hasanah
+# Portal Sistem Informasi Akademik (SIAKADEMIK) - Pesantren Ar-Raudhatul Hasanah
 
 Portal SIAKADEMIK adalah platform sistem informasi akademik berbasis web yang dirancang khusus untuk mengelola seluruh kegiatan administrasi, data santri, tenaga pengajar (ustadz/ustadzah), serta proses penilaian secara terintegrasi di Pesantren Ar-Raudhatul Hasanah. 
 
-Aplikasi ini dibangun menggunakan framework **Laravel** dengan menerapkan arsitektur **MVC (Model-View-Controller)** untuk memastikan kode yang bersih, modular, dan mudah dikembangkan di masa mendatang.
+Aplikasi ini dibangun menggunakan framework **BeeGO** dengan menerapkan arsitektur **MVC (Model-View-Controller)** untuk memastikan kode yang bersih, modular, dan mudah dikembangkan di masa mendatang.
 
 ---
 
